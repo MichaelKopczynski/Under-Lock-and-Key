@@ -23,8 +23,6 @@ public class PlayerManager : MonoBehaviour
         if (Keyboard.current.sKey.isPressed){ movementVec.z -= 1f;}
         if (Keyboard.current.dKey.isPressed) { movementVec.x += 1f;}
 
-        print(playerTransform.forward);
-
         Vector3 movementDir = playerTransform.forward * movementVec.z + playerTransform.right * movementVec.x;
 
         if (movementVec != Vector3.zero) {playerTransform.position += movementDir.normalized * playerSpeed * Time.deltaTime; }
