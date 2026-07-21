@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -7,12 +8,23 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [SerializeField] private Transform playerCameraTrans;
     [SerializeField] private Transform objectGrabPointTrans;
     [SerializeField] private LayerMask pickUpLayerMask;
-    private GameObject grabbedObject;
+    [SerializeField] private Material outlineShader;
+
+    private GameObject viewedObject; // --- object currently being pointed to by the camera ---
+    private MeshRenderer viewedObjectMesh;
+    private GameObject grabbedObject; // --- object currently being held by the player ---
     private Transform grabbedObjectTrans;
     private Rigidbody grabbedObjectRB;
-     private float pickUpDistance;
-    private float lerpSpeed;
-    private float throwSpeed;
+
+     private float pickUpDistance; //distance at which you can pickup an item
+    private float lerpSpeed; //speed for item lerping to your camera
+    private float throwSpeed; //velocity for which you throw a held object
+
+
+
+
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -25,7 +37,18 @@ public class NewMonoBehaviourScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame){
+        //TODO: looking from one object to another keeps prior object highlighted, holding item 
+        if ( viewedObject == null & Physics.Raycast(playerCameraTrans.position, playerCameraTrans.forward, out RaycastHit raycastHit, pickUpDistance, pickUpLayerMask))
+        {
+            viewedObject = raycastHit.collider.gameObject;
+            HighlightObject();
+        } 
+        else if (viewedObject != null & !Physics.Raycast(playerCameraTrans.position, playerCameraTrans.forward, out raycastHit, pickUpDistance, pickUpLayerMask))
+        {
+            noViewedObject();
+        }
+
+        if (Mouse.current.leftButton.wasPressedThisFrame & grabbedObject == null){
             Grab();
         }
         if (Mouse.current.rightButton.wasPressedThisFrame & grabbedObject != null)
@@ -41,6 +64,34 @@ public class NewMonoBehaviourScript : MonoBehaviour
             Vector3 newPosition = Vector3.Lerp(grabbedObjectTrans.position, objectGrabPointTrans.position, Time.deltaTime * lerpSpeed);
             grabbedObjectRB.MovePosition(newPosition);
         }
+    }
+
+    void HighlightObject()
+    {
+        //add outline shader
+        viewedObjectMesh = viewedObject.GetComponent<MeshRenderer>();
+        Material[] currMats = viewedObjectMesh.sharedMaterials;
+        Material[] newMats = new Material[currMats.Length + 1];
+        for (int i = 0; i < currMats.Length; i++)
+        {
+            newMats[i] = currMats[i];
+        }
+        newMats[newMats.Length-1] = outlineShader;
+        viewedObjectMesh.sharedMaterials = newMats;
+    }
+
+    void noViewedObject()
+    {
+        //remove outline shader
+        Material[] currMats = viewedObjectMesh.sharedMaterials;
+        Material[] newMats = new Material[currMats.Length - 1];
+        for (int i = 0; i < newMats.Length; i++)
+        {
+            newMats[i] = currMats[i];
+        }
+        viewedObjectMesh.sharedMaterials = newMats;
+        viewedObject = null;
+        viewedObjectMesh = null;
     }
 
     void Grab()
