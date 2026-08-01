@@ -10,7 +10,7 @@ public class PlayerManager : MonoBehaviour
     void Start()
     {
         playerSpeed = 10f; //f = float
-        playerTransform.position = new Vector3 (0f, 0f, -10f);
+        //playerTransform.position = new Vector3 (0f, 0f, -10f);
     }
 
     // Update is called once per frame
