@@ -110,9 +110,9 @@ Material:
     - _DstBlend: 0
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
-    - _FrenselMultiplier: 0.18
-    - _FrenselPower: 1.02
-    - _FrenselSmoothness: 2
+    - _FrenselMultiplier: 0.5
+    - _FrenselPower: 0.64
+    - _FrenselSmoothness: 0.5
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
@@ -122,7 +122,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
-    - _Refraction: 0.1
+    - _Refraction: 0.19
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
