@@ -41,6 +41,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
         if ( viewedObject == null & Physics.Raycast(playerCameraTrans.position, playerCameraTrans.forward, out RaycastHit raycastHit, pickUpDistance, pickUpLayerMask))
         {
             viewedObject = raycastHit.collider.gameObject;
+            print(viewedObject);
             HighlightObject();
         } 
         else if (viewedObject != null & !Physics.Raycast(playerCameraTrans.position, playerCameraTrans.forward, out raycastHit, pickUpDistance, pickUpLayerMask))
@@ -109,7 +110,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         grabbedObjectRB.isKinematic = false;
         grabbedObjectRB.useGravity = true;
-        grabbedObjectRB.linearVelocity = playerCameraTrans.forward * throwSpeed;
+        //grabbedObjectRB.linearVelocity = playerCameraTrans.forward * throwSpeed;
         grabbedObject = null;
         grabbedObjectRB = null;
         grabbedObjectTrans = null;
