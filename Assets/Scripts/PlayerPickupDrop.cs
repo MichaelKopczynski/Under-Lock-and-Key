@@ -8,7 +8,12 @@ public class NewMonoBehaviourScript : MonoBehaviour
     [SerializeField] private Transform playerCameraTrans;
     [SerializeField] private Transform objectGrabPointTrans;
     [SerializeField] private LayerMask pickUpLayerMask;
+    [SerializeField] private LayerMask interactableLayerMask;
     [SerializeField] private Material outlineShader;
+
+    [SerializeField] private GameObject strawPrefab;
+    [SerializeField] private GameObject stonePrefab;
+    [SerializeField] private GameObject bonePrefab;
 
     private GameObject viewedObject; // --- object currently being pointed to by the camera ---
     private MeshRenderer viewedObjectMesh;
@@ -19,8 +24,6 @@ public class NewMonoBehaviourScript : MonoBehaviour
      private float pickUpDistance; //distance at which you can pickup an item
     private float lerpSpeed; //speed for item lerping to your camera
     private float throwSpeed; //velocity for which you throw a held object
-
-
 
 
 
@@ -38,20 +41,20 @@ public class NewMonoBehaviourScript : MonoBehaviour
     void Update()
     {
         //TODO: looking from one object to another keeps prior object highlighted, holding item 
-        if ( viewedObject == null & Physics.Raycast(playerCameraTrans.position, playerCameraTrans.forward, out RaycastHit raycastHit, pickUpDistance, pickUpLayerMask))
+        if ( viewedObject == null && Physics.Raycast(playerCameraTrans.position, playerCameraTrans.forward, out RaycastHit raycastHit, pickUpDistance, interactableLayerMask))
         {
             viewedObject = raycastHit.collider.gameObject;
             HighlightObject();
         } 
-        else if (viewedObject != null & !Physics.Raycast(playerCameraTrans.position, playerCameraTrans.forward, out raycastHit, pickUpDistance, pickUpLayerMask))
+        else if (viewedObject != null && !Physics.Raycast(playerCameraTrans.position, playerCameraTrans.forward, out raycastHit, pickUpDistance, interactableLayerMask))
         {
             noViewedObject();
         }
 
-        if (Mouse.current.leftButton.wasPressedThisFrame & grabbedObject == null){
+        if (Mouse.current.leftButton.wasPressedThisFrame && grabbedObject == null){
             Grab();
         }
-        if (Mouse.current.rightButton.wasPressedThisFrame & grabbedObject != null)
+        if (Mouse.current.rightButton.wasPressedThisFrame && grabbedObject != null)
         {
             Throw();
         }
@@ -104,6 +107,35 @@ public class NewMonoBehaviourScript : MonoBehaviour
             grabbedObjectRB = grabbedObject.GetComponent<Rigidbody>();
             grabbedObjectRB.useGravity = false;
             grabbedObjectRB.isKinematic = true;
+        }
+        else
+        {
+            if (viewedObject == null) { return; }
+            if (viewedObject.name == "HayRoll")
+            {
+                grabbedObject = Instantiate(strawPrefab, viewedObject.GetComponent<Transform>().position, Quaternion.identity);
+                grabbedObjectTrans = grabbedObject.GetComponent<Transform>();
+                grabbedObjectRB = grabbedObject.GetComponent<Rigidbody>();
+                grabbedObjectRB.useGravity = false;
+                grabbedObjectRB.isKinematic = true;
+            }
+            if (viewedObject.name == "StonePile")
+            {
+                grabbedObject = Instantiate(stonePrefab, viewedObject.GetComponent<Transform>().position, Quaternion.identity);
+                grabbedObjectTrans = grabbedObject.GetComponent<Transform>();
+                grabbedObjectRB = grabbedObject.GetComponent<Rigidbody>();
+                grabbedObjectRB.useGravity = false;
+                grabbedObjectRB.isKinematic = true;
+            }
+            if (viewedObject.name == "BonePile(Clone)")
+            {
+                viewedObject.GetComponent<Rigidbody>().isKinematic = true; //make bone pile not move after spawning (spawned bones dont move it)
+                grabbedObject = Instantiate(bonePrefab, viewedObject.GetComponent<Transform>().position, Quaternion.identity);
+                grabbedObjectTrans = grabbedObject.GetComponent<Transform>();
+                grabbedObjectRB = grabbedObject.GetComponent<Rigidbody>();
+                grabbedObjectRB.useGravity = false;
+                grabbedObjectRB.isKinematic = true;
+            }
         }
     }
 

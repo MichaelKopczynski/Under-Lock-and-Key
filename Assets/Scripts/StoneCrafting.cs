@@ -17,17 +17,6 @@ public class StoneCrafting : MonoBehaviour
 
         if (otherItem == null) return;
 
-        if (otherItem.itemId == "bone")
-        {
-             //only execute with one of the objects
-            if (gameObject.GetEntityId() > col.gameObject.GetEntityId())
-            {
-                Instantiate(sharpenedBonePrefab, transform.position, Quaternion.identity);
-                Destroy(col.gameObject);
-                //rock does not get destroyed
-            }
-        }
-
         if (otherItem.itemId == "rat")
         {
             Instantiate(bonePrefab, transform.position, Quaternion.identity);
