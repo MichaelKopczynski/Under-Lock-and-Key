@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1675253736915623827}
   - component: {fileID: 6747680283850829138}
   - component: {fileID: -2936778382535817017}
-  - component: {fileID: -403848949439051523}
+  - component: {fileID: 317002911823389421}
   m_Layer: 7
   m_Name: Rope
   m_TagString: Untagged
@@ -147,8 +147,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   grapplePrefab: {fileID: 1233722300321232846, guid: 315693ebd8c7d4c488c7bf047d124221, type: 3}
---- !u!64 &-403848949439051523
-MeshCollider:
+--- !u!65 &317002911823389421
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -165,7 +165,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3391208832908799067, guid: b6f3e1948bba102479d0b5608186fbbe, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 2.4520674, y: 2.4563801, z: 2.4790304}
+  m_Center: {x: 0.013692677, y: -0.0034872293, z: 0.004077792}

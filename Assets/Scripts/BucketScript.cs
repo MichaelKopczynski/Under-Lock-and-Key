@@ -42,7 +42,7 @@ public class BucketScript : MonoBehaviour
         if (other.name == "PlankDetection")
         {
             PlankScript script = other.GetComponentInParent<PlankScript>();
-            if (script.lit) 
+            if (script.getLitStatus()) 
             {
                 cooking = true;
                 bubblesParticles.Play();
@@ -93,4 +93,10 @@ public class BucketScript : MonoBehaviour
         steam.rateOverTime = (temp-40)/24;
     }
 
+    public bool isCooked()
+    {
+        return cooked;
+    }
+
 }
+

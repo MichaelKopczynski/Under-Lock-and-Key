@@ -1,4 +1,7 @@
+using System;
+using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,10 +26,12 @@ public class NewMonoBehaviourScript : MonoBehaviour
 
      private float pickUpDistance; //distance at which you can pickup an item
     private float lerpSpeed; //speed for item lerping to your camera
-    private float throwSpeed; //velocity for which you throw a held object
+    //private float throwSpeed; //velocity for which you throw a held object
+    private bool eaten = false;
 
+    PopupManager popupManager;
 
-
+    List<String> viewedObjects;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -34,7 +39,8 @@ public class NewMonoBehaviourScript : MonoBehaviour
     {
         pickUpDistance = 5f;
         lerpSpeed = 5f;
-        throwSpeed = 5f;
+        //throwSpeed = 5f;
+        popupManager = FindAnyObjectByType<PopupManager>();
     }
 
     // Update is called once per frame
@@ -107,6 +113,18 @@ public class NewMonoBehaviourScript : MonoBehaviour
             grabbedObjectRB = grabbedObject.GetComponent<Rigidbody>();
             grabbedObjectRB.useGravity = false;
             grabbedObjectRB.isKinematic = true;
+            if (grabbedObject.name == "Metal_Bucket")
+            {
+                BucketScript bukScr = grabbedObject.GetComponent<BucketScript>();
+                if (bukScr.isCooked())
+                {
+                    popupManager.ShowPopup("Just what the doctor ordered.", 3);
+                    eaten = true;
+                } else
+                {
+                    popupManager.ShowPopup("Might be able to cook bone broth with this...", 3);
+                }
+            }
         }
         else
         {
@@ -135,6 +153,33 @@ public class NewMonoBehaviourScript : MonoBehaviour
                 grabbedObjectRB = grabbedObject.GetComponent<Rigidbody>();
                 grabbedObjectRB.useGravity = false;
                 grabbedObjectRB.isKinematic = true;
+            }
+            if (viewedObject.name == "Jail_Door")
+            {
+                popupManager.ShowPopup("It's locked.", 3);
+            }
+            if (viewedObject.name == "Rat")
+            {
+                popupManager.ShowPopup("It's too fast for me to grab. Maybe I can toss something at it...", 3);
+            }
+            if (viewedObject.name == "Grate")
+            {
+                popupManager.ShowPopup("I'd need a hooked rope if I have any hope of getting up that way...", 3);
+            }
+            if (viewedObject.name == "PlankPile")
+            {
+                popupManager.ShowPopup("Maybe theres something to light this with...", 3);
+            }
+            if (viewedObject.name == "EscapeBox")
+            {
+                if (!eaten)
+                {
+                    popupManager.ShowPopup("I'm too weak to climb. Maybe I can boil some stew...", 3);
+                } else
+                {
+                    popupManager.ShowPopup("I knew they wouldn't keep me long.", 3);
+                    //WIN CONDITION
+                }
             }
         }
     }

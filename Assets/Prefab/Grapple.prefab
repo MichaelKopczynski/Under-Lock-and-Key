@@ -102,7 +102,7 @@ GameObject:
   - component: {fileID: 240588988676614807}
   - component: {fileID: 2254395119572489974}
   - component: {fileID: 8664936471079001357}
-  - component: {fileID: -5821192485011058867}
+  - component: {fileID: -97189195030565416}
   m_Layer: 7
   m_Name: Grapple
   m_TagString: Untagged
@@ -218,8 +218,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &-5821192485011058867
-MeshCollider:
+--- !u!65 &-97189195030565416
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -236,10 +236,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
+  serializedVersion: 3
+  m_Size: {x: 0.31906617, y: 0.3209298, z: 0.62888056}
+  m_Center: {x: 0.0037763715, y: 0.0023097843, z: 0.14976856}
 --- !u!1001 &3579545243741283561
 PrefabInstance:
   m_ObjectHideFlags: 0

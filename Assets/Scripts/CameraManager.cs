@@ -18,9 +18,10 @@ public class CameraManager : MonoBehaviour
         Cursor.visible = false;
     }
 
-    // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
+
+        //cameraTrans
 
         Vector2 mouseDelta = Mouse.current.delta.ReadValue();
 

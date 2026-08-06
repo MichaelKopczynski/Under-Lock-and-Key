@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1750559533764596786}
   - component: {fileID: 5990131709714460901}
   - component: {fileID: 1375242348260675747}
-  - component: {fileID: 3179510972821972428}
+  - component: {fileID: 466681463158958652}
   m_Layer: 7
   m_Name: Twine
   m_TagString: Untagged
@@ -147,8 +147,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TwineCrafting
   ropePrefab: {fileID: 7248337670939348489, guid: 830cd4dd6a5cab7439a0dc3c6e6a4752, type: 3}
---- !u!64 &3179510972821972428
-MeshCollider:
+--- !u!65 &466681463158958652
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -165,7 +165,6 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -3439804492831036208, guid: 89911d3775318d64eb0851166ac57974, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 2.4474654, y: 2.3486805, z: 2.1275856}
+  m_Center: {x: -0.009707155, y: -0.01972807, z: -0.06346309}

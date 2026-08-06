@@ -15,6 +15,10 @@ public class TorchScript : MonoBehaviour
         fireParticle.Stop();
     }
 
+    public bool getLitStatus()
+    {
+        return lit;
+    }
 
     void OnTriggerEnter(Collider other)
     {
