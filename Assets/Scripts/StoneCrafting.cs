@@ -20,6 +20,7 @@ public class StoneCrafting : MonoBehaviour
         if (otherItem.itemId == "rat")
         {
             Instantiate(bonePrefab, transform.position, Quaternion.identity);
+            BGMusic.instance.PlaySFX(BGMusic.instance.ratdeath);
             Destroy(col.gameObject);
             Destroy(gameObject);
         }

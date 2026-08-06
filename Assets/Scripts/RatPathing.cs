@@ -61,6 +61,7 @@ public class RatPathing : MonoBehaviour
     {
         currentState = RatState.Fleeing;
         agent.speed = fleeSpeed;
+        BGMusic.instance.PlaySFX(BGMusic.instance.rat);
     }
 
     void BeginHide()

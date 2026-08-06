@@ -16,6 +16,7 @@ public class BucketScript : MonoBehaviour
     //private float startWaterLevel = -0.37f;
     private float maxWaterLevel = 0.12f;
     private bool filled = false;
+    private bool bones = false;
     private bool cooking = false;
     private bool cooked = false;
     private float temp = 0;
@@ -38,7 +39,7 @@ public class BucketScript : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (!filled) return;
+        if (!filled || !bones) return;
         if (other.name == "PlankDetection")
         {
             PlankScript script = other.GetComponentInParent<PlankScript>();
@@ -47,6 +48,7 @@ public class BucketScript : MonoBehaviour
                 cooking = true;
                 bubblesParticles.Play();
                 steamParticles.Play();
+                BGMusic.instance.PlaySFX(BGMusic.instance.boiling);
             }
         }
     }
@@ -67,6 +69,8 @@ public class BucketScript : MonoBehaviour
 
         if (otherItem.itemId == "bone")
         { 
+            bones = true;
+            BGMusic.instance.PlaySFX(BGMusic.instance.pop);
             Destroy(col.gameObject);
             bonePileTrans.localScale = Vector3.one * 0.75f;
         }

@@ -22,8 +22,9 @@ public class TorchScript : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.name == "SconceDetection")
+        if (other.name == "SconceDetection" && !lit)
         {
+            BGMusic.instance.PlaySFX(BGMusic.instance.fire);
             lit = true;
             torchLight.enabled = true;
             fireParticle.Play();

@@ -22,6 +22,7 @@ public class BoneCrafting : MonoBehaviour
         { 
             crafting = true;
             //Destroy(col.gameObject);
+            BGMusic.instance.PlaySFX(BGMusic.instance.pop);
             Instantiate(sharpenedBonePrefab, transform.position, Quaternion.identity);
             Vector3 secondBonePos = new Vector3(transform.position.x, transform.position.y, transform.position.z - 0.2f);
             Instantiate(sharpenedBonePrefab, secondBonePos, Quaternion.Euler(0,180f,0)); //other bone mirrored

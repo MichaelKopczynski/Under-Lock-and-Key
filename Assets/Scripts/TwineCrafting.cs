@@ -22,6 +22,7 @@ public class TwineCrafting : MonoBehaviour
              //only execute with one of the objects
             if (gameObject.GetEntityId() > col.gameObject.GetEntityId())
             {
+                BGMusic.instance.PlaySFX(BGMusic.instance.pop);
                 Instantiate(ropePrefab, transform.position, Quaternion.identity);
                 Destroy(col.gameObject);
                 Destroy(gameObject);

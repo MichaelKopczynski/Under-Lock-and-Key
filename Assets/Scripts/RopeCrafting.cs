@@ -19,6 +19,7 @@ public class RopeCrafting : MonoBehaviour
         if (otherItem.itemId == "sharpened bone")
         {
                 Instantiate(grapplePrefab, transform.position, Quaternion.identity);
+                BGMusic.instance.PlaySFX(BGMusic.instance.pop);
                 Destroy(col.gameObject);
                 Destroy(gameObject);
         }

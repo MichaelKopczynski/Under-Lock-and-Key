@@ -1,9 +1,11 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class NewMonoBehaviourScript : MonoBehaviour
 {
@@ -119,6 +121,7 @@ public class NewMonoBehaviourScript : MonoBehaviour
                 if (bukScr.isCooked())
                 {
                     popupManager.ShowPopup("Just what the doctor ordered.", 3);
+                    BGMusic.instance.PlaySFX(BGMusic.instance.drinking);
                     eaten = true;
                 } else
                 {
@@ -177,11 +180,19 @@ public class NewMonoBehaviourScript : MonoBehaviour
                     popupManager.ShowPopup("I'm too weak to climb. Maybe I can boil some stew...", 3);
                 } else
                 {
+                    BGMusic.instance.PlaySFX(BGMusic.instance.win);
                     popupManager.ShowPopup("I knew they wouldn't keep me long.", 3);
                     //WIN CONDITION
+                    StartCoroutine(ChangeSceneDelay());
                 }
             }
         }
+    }
+
+    private IEnumerator ChangeSceneDelay()
+    {
+        yield return new WaitForSeconds(3f);
+        SceneManager.LoadScene("Menu");
     }
 
     void Throw()

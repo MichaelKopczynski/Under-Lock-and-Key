@@ -29,6 +29,7 @@ public class GrappleScript : MonoBehaviour
         {
             Destroy(col.gameObject);
             Destroy(ceilingGrate.gameObject);
+            BGMusic.instance.PlaySFX(BGMusic.instance.grate);
             grappleRope.gameObject.SetActive(true);
             escapeBox.gameObject.SetActive(true);
         }

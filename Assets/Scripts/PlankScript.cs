@@ -25,7 +25,8 @@ public class PlankScript : MonoBehaviour
         if (other.name == "TorchDetection")
         {
             TorchScript torchscr = other.gameObject.GetComponentInParent<TorchScript>();
-            if (!torchscr.getLitStatus()) return;
+            if (!torchscr.getLitStatus() || lit) return;
+            BGMusic.instance.PlaySFX(BGMusic.instance.fire);
             lit = true;
             torchLight.enabled = true;
             fireParticle.Play();
